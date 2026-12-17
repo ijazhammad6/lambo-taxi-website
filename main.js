@@ -124,6 +124,16 @@
       scrollTrigger: { trigger: ".inside", start: "top 66%" },
     });
 
+    // ---- Drive with us reveal ----
+    gsap.from(".drive-media", {
+      opacity: 0, x: -40, duration: 0.8, ease: "power3.out",
+      scrollTrigger: { trigger: ".drive", start: "top 72%" },
+    });
+    gsap.from(".drive-copy > *", {
+      opacity: 0, y: 28, duration: 0.7, stagger: 0.08, ease: "power3.out",
+      scrollTrigger: { trigger: ".drive", start: "top 70%" },
+    });
+
     // ---- FAQ reveal ----
     gsap.from(".faq-head, .faq-item", {
       opacity: 0, y: 26, duration: 0.6, stagger: 0.07, ease: "power3.out",
