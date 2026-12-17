@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lambo Taxi — Executive rides across Cardiff, from your phone</title>
+  <meta name="claude:search" content="Lambo Taxi is the marketing landing page for a premium executive ride-hailing app in Cardiff and South Wales. A cinematic yellow Lamborghini Urus emerges from darkness on an animated black hero, and visitors scroll to learn about the service and download the app. The look is sleek and luxurious — deep black with Lamborghini-yellow accents. Also called a taxi app landing page or ride-hailing promo site." />
+  <meta name="description" content="Lambo Taxi is Cardiff's executive ride app. Book a Lamborghini-class car in seconds, track it live, pay a fixed fare — no surge. Download the app." />
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lambo Taxi — Arrive like it matters" />
+  <meta property="og:description" content="Cardiff's executive ride app. Book a Lamborghini-class car in seconds. Track it live. Fixed fare, no surge." />
+  <meta property="og:image" content="assets/hero-desktop.png" />
+  <meta name="theme-color" content="#0A0A0A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- flag JS so we can hide animated elements before the intro plays (no flash) -->
+  <script>document.documentElement.classList.add('js-anim');</script>
+
+  <!-- Local business structured data (SEO + GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TaxiService",
+    "name": "Lambo Taxi",
+    "description": "Executive ride-hailing app serving Cardiff and South Wales. Book a Lamborghini-class vehicle in seconds with fixed fares and live tracking.",
+    "areaServed": { "@type": "City", "name": "Cardiff" },
+    "provider": { "@type": "Organization", "name": "Lambo Taxi" }
+  }
+  </script>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Lambo Taxi home">
+      <span class="brand-mark">LAMBO</span><span class="brand-accent">TAXI</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#story">The ride</a>
+      <a href="#app">The app</a>
+      <a href="#drive">Drive with us</a>
+    </nav>
+    <a href="#get" class="btn btn-solid nav-cta">Get the app</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO — "The Arrival" -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <picture>
+          <source srcset="assets/hero-mobile.png" media="(max-width: 860px)" />
+          <img class="hero-img" src="assets/hero-desktop.png" alt="Yellow Lamborghini Urus emerging from the dark on a wet Cardiff street at night" />
+        </picture>
+        <div class="hero-bloom" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-fade" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="hero-kicker">Cardiff &amp; South Wales</p>
+        <h1 class="hero-title">
+          <span class="line">Arrive like</span>
+          <span class="line">it <em>matters.</em></span>
+        </h1>
+        <p class="hero-sub">The executive ride that comes to you. Book a Lamborghini-class car in seconds — track it live, pay a fixed fare, no surge.</p>
+        <div class="hero-cta">
+          <a href="#get" class="btn btn-solid btn-lg">Get the app</a>
+          <a href="#story" class="btn btn-ghost btn-lg">See the ride</a>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- STATEMENT / second beat -->
+    <section class="statement" id="story">
+      <p class="statement-lead">Not a taxi.</p>
+      <h2 class="statement-title">An entrance.</h2>
+      <p class="statement-body">
+        Every ride on Lambo Taxi is an executive-class car with a vetted driver.
+        You see the fare before you book, you watch it arrive on the map, and you
+        step out like the night was built around you.
+      </p>
+      <div class="proofs">
+        <div class="proof">
+          <span class="proof-num">01</span>
+          <h3>Fixed fare, no surge</h3>
+          <p>The price you see is the price you pay — even on a Friday night.</p>
+        </div>
+        <div class="proof">
+          <span class="proof-num">02</span>
+          <h3>Track it live</h3>
+          <p>Watch your car move toward you, second by second, on the map.</p>
+        </div>
+        <div class="proof">
+          <span class="proof-num">03</span>
+          <h3>Vetted drivers only</h3>
+          <p>Every driver and executive vehicle is graded and approved by us.</p>
+        </div>
+      </div>
+    </section>
+    <!-- APP SHOWCASE — "lives in your pocket" -->
+    <section class="app" id="app">
+      <div class="app-inner">
+        <div class="app-copy">
+          <h2 class="app-title">Your night,<br />one tap away.</h2>
+          <p class="app-lead">
+            Open Lambo Taxi, drop your pickup, and watch an executive car come
+            to you. No haggling, no surge — just the fare on screen and your
+            ride on the map.
+          </p>
+          <ul class="app-list">
+            <li><span>Book in seconds</span></li>
+            <li><span>Track your car live, to the second</span></li>
+            <li><span>Fixed fare, paid in the app</span></li>
+          </ul>
+          <a href="#get" class="btn btn-solid btn-lg">Get the app</a>
+        </div>
+
+        <div class="app-phone-wrap">
+          <div class="phone" aria-hidden="true">
+            <span class="phone-notch"></span>
+            <div class="phone-screen">
+              <div class="map">
+                <svg class="map-svg" viewBox="0 0 280 560" preserveAspectRatio="none">
+                  <g class="streets">
+                    <path d="M-10 120 H290 M-10 300 H290 M-10 440 H290" />
+                    <path d="M70 -10 V570 M170 -10 V570 M235 -10 V570" />
+                  </g>
+                  <path class="route" d="M232 486 C 180 440 214 360 150 332 S 92 250 128 150" />
+                </svg>
+                <span class="pin"></span>
+                <span class="pulse"></span>
+                <span class="car"></span>
+                <div class="map-chip">Lambo Taxi</div>
+              </div>
+              <div class="trip-card">
+                <div class="trip-top">
+                  <span class="trip-dot"></span>
+                  <div class="trip-id">
+                    <strong>Lamborghini Urus</strong>
+                    <span>Executive &middot; arriving now</span>
+                  </div>
+                  <span class="trip-eta">3 min</span>
+                </div>
+                <div class="trip-bar"><i></i></div>
+                <div class="trip-bottom">
+                  <span>Fixed fare</span>
+                  <strong>&pound;24.00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD CTA -->
+    <section class="get" id="get">
+      <img class="get-bg" src="assets/hero-desktop.png" alt="" aria-hidden="true" />
+      <div class="get-inner">
+        <h2 class="get-title">The city is waiting.</h2>
+        <p class="get-sub">Download Lambo Taxi and make your next arrival the one people remember.</p>
+        <div class="get-cta">
+          <a href="#" class="btn btn-solid btn-lg">Get the app</a>
+          <span class="get-note">Coming to iOS &amp; Android</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <span class="brand-mark">LAMBO</span><span class="brand-accent">TAXI</span>
+        <p>Executive rides across Cardiff &amp; South Wales.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#story">The ride</a>
+        <a href="#app">The app</a>
+        <a href="#get">Get the app</a>
+      </nav>
+    </div>
+    <p class="foot-legal">&copy; 2026 Lambo Taxi. Cardiff, Wales.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
