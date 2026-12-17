@@ -102,6 +102,22 @@
       scrollTrigger: { trigger: ".app", start: "top 72%" },
     });
 
+    // ---- How it works reveal ----
+    gsap.from(".steps-title", {
+      opacity: 0, y: 30, duration: 0.7, ease: "power3.out",
+      scrollTrigger: { trigger: ".steps", start: "top 78%" },
+    });
+    gsap.from(".step", {
+      opacity: 0, y: 36, duration: 0.7, stagger: 0.12, ease: "power3.out",
+      scrollTrigger: { trigger: ".steps-row", start: "top 84%" },
+    });
+
+    // ---- FAQ reveal ----
+    gsap.from(".faq-head, .faq-item", {
+      opacity: 0, y: 26, duration: 0.6, stagger: 0.07, ease: "power3.out",
+      scrollTrigger: { trigger: ".faq", start: "top 80%" },
+    });
+
     // ---- Download CTA reveal + background drift ----
     gsap.from(".get-inner > *", {
       opacity: 0, y: 30, duration: 0.8, stagger: 0.1, ease: "power3.out",

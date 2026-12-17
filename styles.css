@@ -404,6 +404,46 @@ a { color: inherit; text-decoration: none; }
 .trip-bottom strong { font-size: 16px; color: var(--fg); }
 
 /* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.steps { max-width: var(--maxw); margin: 0 auto; padding: clamp(60px, 10vh, 120px) var(--gutter); }
+.steps-title {
+  margin: 0 0 clamp(40px, 6vh, 72px);
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  font-weight: 800; letter-spacing: -0.03em; line-height: 1; max-width: 20ch;
+}
+.steps-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+.step { padding-top: 22px; border-top: 1px solid var(--line); }
+.step-n { display: block; font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 800; color: var(--accent); line-height: 1; letter-spacing: -0.02em; }
+.step h3 { margin: 16px 0 10px; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; max-width: 34ch; }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq { max-width: var(--maxw); margin: 0 auto; padding: clamp(60px, 10vh, 120px) var(--gutter); }
+.faq-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.faq-title { margin: 0; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; }
+.faq-note { margin: 18px 0 0; color: var(--muted); }
+.faq-list { display: flex; flex-direction: column; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item:first-child { border-top: 1px solid var(--line); }
+.faq-item summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 22px 46px 22px 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem); font-weight: 600; letter-spacing: -0.01em;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: ""; position: absolute; right: 2px; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffcb05' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.3s ease;
+}
+.faq-item[open] summary::after { transform: rotate(180deg); }
+.faq-item summary:hover { color: var(--accent); }
+.faq-item p { margin: -2px 0 24px; color: var(--muted); max-width: 60ch; font-size: 16px; line-height: 1.6; }
+
+/* ============================================================
    DOWNLOAD CTA
    ============================================================ */
 .get { position: relative; overflow: hidden; padding: clamp(90px, 16vh, 190px) var(--gutter); text-align: center; }
@@ -446,6 +486,8 @@ a { color: inherit; text-decoration: none; }
   .hero-sub { max-width: 38ch; }
   .proofs { grid-template-columns: 1fr; gap: 16px; }
   .app-inner { grid-template-columns: 1fr; gap: 44px; }
+  .steps-row { grid-template-columns: 1fr; gap: 26px; }
+  .faq-grid { grid-template-columns: 1fr; gap: 26px; }
   .foot-inner { flex-direction: column; gap: 18px; }
 }
 
