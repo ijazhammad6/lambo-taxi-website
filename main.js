@@ -112,6 +112,18 @@
       scrollTrigger: { trigger: ".steps-row", start: "top 84%" },
     });
 
+    // ---- Inside the Urus: parallax + reveal ----
+    gsap.set(".inside-img", { scale: 1.16 });
+    gsap.fromTo(
+      ".inside-img",
+      { yPercent: -7 },
+      { yPercent: 7, ease: "none", scrollTrigger: { trigger: ".inside", start: "top bottom", end: "bottom top", scrub: true } }
+    );
+    gsap.from(".inside-copy > *", {
+      opacity: 0, y: 32, duration: 0.8, stagger: 0.1, ease: "power3.out",
+      scrollTrigger: { trigger: ".inside", start: "top 66%" },
+    });
+
     // ---- FAQ reveal ----
     gsap.from(".faq-head, .faq-item", {
       opacity: 0, y: 26, duration: 0.6, stagger: 0.07, ease: "power3.out",
