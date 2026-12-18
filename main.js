@@ -11,19 +11,30 @@
   const heroImg = document.querySelector(".hero-img");
   const bloom = document.querySelector(".hero-bloom");
   const kicker = document.querySelector(".hero-kicker");
-  const lines = gsap.utils.toArray(".hero-title .line");
   const sub = document.querySelector(".hero-sub");
   const cta = document.querySelector(".hero-cta");
   const hint = document.querySelector(".scroll-hint");
 
-  // Nav background once you leave the very top
+  // Nav: solid once you leave the top; auto-hide on scroll down, reveal on scroll up
   ScrollTrigger.create({
     start: "top -20",
     end: 99999,
-    onUpdate: (self) => nav.classList.toggle("scrolled", self.scroll() > 20),
+    onUpdate: (self) => {
+      const y = self.scroll();
+      nav.classList.toggle("scrolled", y > 20);
+      if (y > 320 && self.direction === 1) nav.classList.add("nav-hidden");
+      else nav.classList.remove("nav-hidden");
+    },
   });
 
-  const copyBits = [kicker, ...lines, sub, cta].filter(Boolean);
+  // Thin scroll-progress bar — scrubbed to scroll position
+  gsap.to(".scroll-progress i", {
+    scaleX: 1,
+    ease: "none",
+    scrollTrigger: { start: 0, end: "max", scrub: 0.25 },
+  });
+
+  const copyBits = [kicker, sub, cta].filter(Boolean);
 
   const mm = gsap.matchMedia();
 
@@ -50,7 +61,7 @@
 
     // 3) the words resolve
     intro.to(kicker, { opacity: 1, y: 0, duration: 0.6 }, 0.75);
-    intro.to(lines, { opacity: 1, y: 0, duration: 0.85, stagger: 0.12 }, 0.9);
+    intro.from(".hero-title .line-in", { yPercent: 110, duration: 0.95, stagger: 0.12, ease: "power4.out" }, 0.85);
     intro.to(sub, { opacity: 1, y: 0, duration: 0.7 }, 1.5);
     intro.to(cta, { opacity: 1, y: 0, duration: 0.6 }, 1.7);
     intro.to(hint, { opacity: 1, duration: 0.6 }, 1.9);
@@ -151,7 +162,7 @@
     });
 
     return () => {
-      gsap.set([heroImg, ...copyBits, hint, bloom, ".hero-copy"], { clearProps: "all" });
+      gsap.set([heroImg, ...copyBits, ".hero-title .line-in", hint, bloom, ".hero-copy"], { clearProps: "all" });
     };
   });
 

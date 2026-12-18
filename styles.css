@@ -52,9 +52,23 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
   transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
 }
 .btn-solid { background: var(--accent); color: var(--accent-ink); }
 .btn-solid:hover { transform: translateY(-2px); background: #ffd633; }
+/* sheen sweep across the primary action on hover */
+.btn-solid::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -130%;
+  width: 55%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.btn-solid:hover::before { left: 150%; }
 .btn-ghost { background: transparent; color: var(--fg); border-color: var(--line); }
 .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.4); transform: translateY(-2px); }
 .btn-lg { font-size: 16px; padding: 0.95em 1.7em; }
@@ -68,9 +82,10 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: 24px;
   padding: 18px var(--gutter);
-  transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, padding 0.35s ease;
+  transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, padding 0.35s ease, transform 0.45s ease;
   border-bottom: 1px solid transparent;
 }
+.nav.nav-hidden { transform: translateY(-100%); }
 .nav.scrolled {
   background: rgba(10, 10, 10, 0.72);
   backdrop-filter: blur(14px);
@@ -181,7 +196,8 @@ a { color: inherit; text-decoration: none; }
   font-size: clamp(3rem, 9vw, 6.6rem);
   max-width: 14ch;
 }
-.hero-title .line { display: block; }
+.hero-title .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.hero-title .line-in { display: block; will-change: transform; }
 .hero-title em { font-style: normal; color: var(--accent); }
 
 .hero-sub {
@@ -230,7 +246,6 @@ a { color: inherit; text-decoration: none; }
 
 /* hide animated hero bits before the intro plays (only when JS is on) */
 .js-anim .hero-kicker,
-.js-anim .hero-title .line,
 .js-anim .hero-sub,
 .js-anim .hero-cta { opacity: 0; }
 
@@ -275,15 +290,11 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--line);
   border-radius: 20px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0));
+  transition: border-color 0.3s ease, transform 0.3s ease;
 }
-.proof-num {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-}
+.proof:hover { border-color: rgba(255, 203, 5, 0.4); transform: translateY(-3px); }
 .proof h3 {
-  margin: 14px 0 8px;
+  margin: 0 0 8px;
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -440,7 +451,7 @@ a { color: inherit; text-decoration: none; }
 .drive { max-width: var(--maxw); margin: 0 auto; padding: clamp(60px, 10vh, 120px) var(--gutter); }
 .drive-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
 .drive-media { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 5 / 4; border: 1px solid var(--line); }
-.drive-media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.drive-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .drive-badge { position: absolute; left: 16px; bottom: 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #fff; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); padding: 8px 13px; border-radius: 999px; }
 .drive-kicker { margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
 .drive-title { margin: 0; font-size: clamp(2rem, 4.5vw, 3.3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; max-width: 16ch; }
@@ -502,6 +513,25 @@ a { color: inherit; text-decoration: none; }
 .foot-legal { max-width: var(--maxw); margin: 28px auto 0; color: var(--faint); font-size: 12px; }
 
 /* ============================================================
+   Polish — scroll progress, film grain, title wrapping
+   ============================================================ */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 70; pointer-events: none; }
+.scroll-progress i {
+  display: block; height: 100%;
+  transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent), #ffe16b);
+  box-shadow: 0 0 10px rgba(255, 203, 5, 0.65);
+}
+.grain {
+  position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  opacity: 0.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+.hero-title, .statement-title, .app-title, .inside-title,
+.drive-title, .steps-title, .faq-title, .get-title { overflow-wrap: break-word; }
+
+/* ============================================================
    Responsive
    ============================================================ */
 @media (max-width: 860px) {
@@ -537,5 +567,6 @@ a { color: inherit; text-decoration: none; }
   .pulse { animation: none; opacity: 0; }
   .car { animation: none; offset-distance: 58%; }
   .trip-bar i { animation: none; width: 58%; }
+  .js-anim .hero-title .line-in { transform: none; }
   html { scroll-behavior: auto; }
 }
